@@ -1,6 +1,6 @@
 This wiki documents various functionalities implemented in `gplanetary_nav`. Each section follows a logical order. If you are a first-time user, it is recommended you go through the wiki in that order.
 
-If you haven't done so already, set up the conda environment as it is documented in the repository's [README]((../blob/main/README.md)).
+If you haven't done so already, set up the conda environment as it is documented in the repository's [README](../blob/main/README.md).
 
 ## 1. Dataset configuration
 
