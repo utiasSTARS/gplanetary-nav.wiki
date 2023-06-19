@@ -1,7 +1,5 @@
 The primary role of this repository is to load and query orbital mapping (terrain, irradiance, etc.) datasets in support of global-scale planetary navigation. Below we describe how to format the data before using it with our library.
 
-## Preliminaries
-
 The top directory containing all of data for a specific site is referred to as the *site directory* in the documentation and the code. Here's an example site directory structure:
 
 ```sh

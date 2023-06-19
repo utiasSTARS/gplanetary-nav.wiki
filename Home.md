@@ -44,21 +44,21 @@ All datasets (including those downloaded above) must follow a simple file struct
 
 ### Site loader
 
-The site loader is a module that loads specific terrain maps of a dataset. `gplanetary_nav` can handle different types of maps (elevation, slope, aspect, terrain types, no-go binary maps, and more). For additional information and demonstrations, refer to the [site loader](1-site_loader.md) page.
+The site loader is a module that loads specific terrain maps of a dataset. `gplanetary_nav` can handle different types of maps (elevation, slope, aspect, terrain types, no-go binary maps, and more). For additional information and demonstrations, refer to the [[site loader guide|Site-loader-guide]] page.
 
 ### Planning graph
 
 Harnessing the site loader's ability to combine all terrain maps of interest, a planning graph can be generated at the same spatial resolution as the maps (i.e., 1 vertex/node per pixel). Directed graph edges store information relevant for simple path planning tasks (such as the straight-line Euclidean distance in 3 dimensions between neighbouring vertices, the rover's roll and pitch along the edge (which are dependent on the edge's orientation), traverse duration and energy draw given velocity and power models, and more). Simple optimal path planning tasks (physically shortest path, most energy-efficient path, etc.) can be carried out using specific edge attributes.
 
-Refer to the [planning graph generation](planning_graph.md) page for more information.
+Refer to the [[planning graph guide|Planning-graph-guide]] page for more information.
 
 ### Solar loader
 
-The solar loader is a module that loads irradiance data of a specific dataset. It is mainly used for data inspection, plotting and solar energy generation calculation given a simple rover model. Refer to the [solar loader](2-solar_loader.md) page for more information.
+The solar loader is a module that loads irradiance data of a specific dataset. It is mainly used for data inspection, plotting and solar energy generation calculation given a simple rover model. Refer to the [[solar loader guide|Solar-loader-guide]] page for more information.
 
 ## 3. Creating your own dataset
 
-All datasets must follow the format described in the [dataset formatting page](0-dataset_formatting_guide.md).
+All datasets must follow the format described in the [[dataset formatting page|Dataset-formatting-guide]].
 
-If you do not want to deal with real orbital maps of a planetary surface, it is possible to generate your own minimal dataset (random elevation, slope, aspect and terrain layers). This process is demonstrated in the [site generation demo](../notebooks/00-site_gen.ipynb) notebook.
+If you do not want to deal with real orbital maps of a planetary surface, it is possible to generate your own minimal dataset (random elevation, slope, aspect and terrain layers). This process is demonstrated in the [site grneration demo](../blob/main/docs/00-site_gen.ipynb) notebook.
 
