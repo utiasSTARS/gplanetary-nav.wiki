@@ -38,7 +38,7 @@ tar -xzvf CAB240_sample.tar.gz --directory $GNAV_DATASET_PATH
 
 ### Anatomy of a dataset
 
-All datasets (including those downloaded above) must follow a simple file structure. Refer to the [dataset formatting page](0-dataset_formatting_guide.md) for more information.
+All datasets (including those downloaded above) must follow a simple file structure. Refer to the [[dataset formatting page|Dataset-formatting-guide]] for more information.
 
 ## 2. Usage guides
 
