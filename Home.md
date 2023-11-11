@@ -26,12 +26,14 @@ echo $GNAV_DATASET_PATH
 Download two samples datasets (Jezero Crater (Mars) and the Cabeus region (lunar south pole)) that were pre-generated (81 MB total):
 
 ```sh
-# Jezero dataset (Mars)
+# Jezero dataset (Mars), 920 KB
+# (compressed / download size: 541 KB)
 cd
 gdown 1ebTToW8-xR1srLfZ1DXjnZO90rpR7bZE
 tar -xzvf JEZ5_sample.tar.gz --directory $GNAV_DATASET_PATH
 
-# Cabeus dataset (lunar south pole)
+# Cabeus dataset (lunar south pole), 280 MB
+# (compressed / download size: 85 MB)
 gdown 1-rH9IGvx0m00xxV5CgBXz7pkeN_0B67F
 tar -xzvf CAB240_sample.tar.gz --directory $GNAV_DATASET_PATH
 ```

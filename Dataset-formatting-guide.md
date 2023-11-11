@@ -1,9 +1,9 @@
-The primary role of this repository is to load and query orbital mapping (terrain, irradiance, etc.) datasets in support of global-scale planetary navigation. Below we describe how to format the data before using it with our library.
+The primary role of `gplanetary-nav` is to load and query orbital mapping (terrain, irradiance, etc.) datasets in support of global-scale planetary navigation. Below we describe how to format the data before using it with our library.
 
 The top directory containing all of data for a specific site is referred to as the *site directory* in the documentation and the code. Here's an example site directory structure:
 
 ```sh
-/CAB                # directory name is the name of the dataset
+/CAB240_sample      # directory name is the name of the dataset
 |
 |   settings.yaml   # metadata & site loader instructions
 |
@@ -26,7 +26,7 @@ The top directory containing all of data for a specific site is referred to as t
 
 All data maps/rasters need to be expressed as GeoTIFFs (.tif) in the same UTM coordinate reference system. All terrain-related data are located in the dataset's root directory while all irradiance-related data, if any, are located in the irradiance subdirectory.
 
-> This is a rather complete example with a lot of maps. For basic path planning purposes, only a fraction of these maps is necessary. The different types of layers supported are documented in the [site loader](1-site_loader.md) page, and path planning details are discussed in the [planning graph generation](planning_graph.md) page.
+> This is a rather complete example with a lot of maps. For basic path planning purposes, only a fraction of these maps is necessary. The different types of layers supported are documented in the [site loader](Site-loader-guide.md) page, and path planning details are discussed in the [planning graph generation](Planning-graph-guide.md) page.
 
 The `settings.yaml` file contains site metadata and instructions regarding which terrain maps to load. Here's an example `settings.yaml` file, configured to load a few of the maps listed above:
 
