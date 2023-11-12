@@ -1,25 +1,22 @@
 # Solar loader guide
 
-Here we demonstrate the ability of `gplanetary_nav` to load and perform basic calculations related to solar irradiance data. We use the "CAB240_sample" dataset (refer to the download instructions in the wiki's home page) as an example. This dataset contains solar irradiance maps of a specific area in the Cabeus region at the lunar south pole at a spatial resolution of 240m/pixel.
+Here we demonstrate the ability of `gplanetary_nav` to load solar irradiance data and perform basic calculations. We use the "CAB240_sample" dataset (refer to the download instructions in the wiki's home page) as an example. This dataset contains solar irradiance maps (at a spatial resolution of 240m/pixel) of a specific area in the Cabeus region at the lunar south pole.
 
 ## Expected irradiance mapping format
 
-As explained in the dataset formatting guide, the (georeferenced) irradiance maps of a dataset are expected to be located in an `irradiance/maps/` subfolder and to match the dimensions (shape), resolution and plotting extent of the terrain maps. A single map represents the solar flux (W/m^2) hitting the rover at a given instant. Pixels storing negative values (or values equal to `nodata` as defined in the GeoTIFF metadata) are assumed to be invalid. It is also assumed that the time interval between consecutive maps is approximately similar for the whole dataset.
+As explained in the dataset formatting guide, the (georeferenced) irradiance maps of a dataset are expected to be located in an `irradiance/maps/` subfolder. They must match the dimensions (shape), resolution and plotting extent of the terrain maps. A single map represents the solar flux (W/m^2) hitting the rover at a given instant. Pixels storing negative values (or values equal to `nodata` as defined in the GeoTIFF metadata) are assumed to be invalid. It is also assumed that the time interval between consecutive maps is roughly similar for the whole dataset.
 
 `gplanetary_nav` assumes that the irradiance data provided by a specific map remains constant from the timestamp of this map until the timestamp of the following map:
 
-![](media/solar_module_interpretation.png)
-
+![](https://github.com/utiasSTARS/gplanetary-nav/blob/main/docs/media/solar_module_interpretation.png)
 
 ## Preprocessing: pixel-wise solar irradiance timeseries
 
-For every solar irradiance query made by a trajectory planner, it would be inefficient to constantly load entire irradiance maps to query the irradiance conditions at a single pixel at a given time. Also, if there are a lot of irradiance maps in the dataset, loading them all would require a lot of memory.
+For every solar irradiance query made by a trajectory planner, it would be inefficient to constantly load entire irradiance maps to look up the irradiance conditions at a single pixel at a given time. Also, if there are a lot of irradiance maps in the dataset, loading them all would require a lot of memory.
 
 Instead, `gplanetary_nav` provides a tool to pre-calculate irradiance time series (i.e., an irradiance vs time function) at every map pixel and store each time series in a dedicated .csv file (one file for each pixel). Only the free pixels (i.e. those that are in free space according to the nogo terrain maps) are processed.
 
-> To access this data quickly and keep memory usage to a minimum, a timestamp-irradiance pair is stored in the .csv files only for times when the irradiance conditions at that pixel change. In other words, it's a simple lossless compression of the irradiance data.
-
-<!-- > As mentioned previously, we assume that the user-provided maps are integer-valued and contain the percentage (0-100) of the solar disk visible at each pixel for a given time. From there, the solar irradiance at a pixel is obtained by multiplying these map values by the approximate irradiance received on the lunar surface when 100% of the disk is visible (1367 W/m^2). -->
+> To access this data quickly and keep memory usage to a minimum, a timestamp-irradiance pair is stored in the .csv files only for times when the irradiance conditions at that pixel change. It's a simple and lossless compression of the irradiance data.
 
 Assuming the `gplanetary-nav` conda environment is running, this preprocessing step can be carried out with the `create_pixel_intervals()` function:
 

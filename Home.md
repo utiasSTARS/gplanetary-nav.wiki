@@ -56,11 +56,11 @@ Refer to the [[planning graph guide|Planning-graph-guide]] page for more informa
 
 ### Solar loader
 
-The solar loader is a module that loads irradiance data of a specific dataset. It is mainly used for data inspection, plotting and solar energy generation calculation given a simple rover model. Refer to the [[solar loader guide|Solar-loader-guide]] page for more information.
+The solar loader handles irradiance data of a specific dataset. It is mainly used for data inspection, plotting and solar energy generation calculation given a simple rover model. Refer to the [[solar loader guide|Solar-loader-guide]] page for more information.
 
 ## 3. Creating your own dataset
 
 All datasets must follow the format described in the [[dataset formatting page|Dataset-formatting-guide]].
 
-If you do not want to deal with real orbital maps of a planetary surface, it is possible to generate your own minimal dataset (random elevation, slope, aspect and terrain layers). This process is demonstrated in the [site grneration demo](../blob/main/docs/00-site_gen.ipynb) notebook.
+If you do not want to deal with real orbital maps of a planetary surface, it is possible to generate your own minimal dataset (random elevation, slope, aspect and terrain layers). This process is demonstrated in the [site generation demo](../blob/main/docs/00-site_gen.ipynb) notebook.
 
