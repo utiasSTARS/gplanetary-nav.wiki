@@ -116,11 +116,11 @@ path_duration = path_cost(G, path, 'time_total')
 
 The example above finds the physically shortest path between two grid cells and then computes the path length in addition to the time required to traverse it.
 
-[[https://github.com/utiasstars/gplanetary-nav/blob/main/media/shortest_path.png|alt=shortestpath]]
+![](https://github.com/utiasSTARS/gplanetary-nav/blob/main/docs/media/shortest_path.png)
 
 The [site graph demo](../blob/main/docs/10-site_graph_demo.ipynb) notebook also provides an example that uses the M2020 Terrain Traversability analysis Tools (MTTT) velocity model and computes the fastest path between the same start/goal cells:
 
-[[https://github.com/utiasstars/gplanetary-nav/blob/main/media/shortest_path_mttt.png|alt=shortestpathmttt]]
+![](https://github.com/utiasstars/gplanetary-nav/blob/main/docs/media/shortest_path_mttt.png)
 
 ## Edge weight calculation
 
