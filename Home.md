@@ -50,7 +50,7 @@ The site loader is a module that loads specific terrain maps of a dataset. `gpla
 
 ### Planning graph
 
-Harnessing the site loader's ability to combine all terrain maps of interest, a planning graph can be generated at the same spatial resolution as the maps (i.e., 1 vertex/node per pixel). Directed graph edges store information relevant for simple path planning tasks (such as the straight-line Euclidean distance in 3 dimensions between neighbouring vertices, the rover's roll and pitch along the edge (which are dependent on the edge's orientation), traverse duration and energy draw given velocity and power models, and more). Simple optimal path planning tasks (physically shortest path, most energy-efficient path, etc.) can be carried out using specific edge attributes.
+Harnessing the site loader's ability to combine terrain maps together, a 2D planning graph can be generated at the same spatial resolution as the maps (i.e., 1 vertex/node per pixel). Directed graph edges store information relevant for simple path planning tasks (such as the straight-line Euclidean distance in 3 dimensions between neighbouring vertices, the rover's roll and pitch along the edge (which are dependent on the edge's orientation/heading), traverse duration and energy draw given velocity and power models, and more). Simple optimal path planning tasks (physically shortest path, most energy-efficient path, etc.) can be carried out using specific edge attributes.
 
 Refer to the [[planning graph guide|Planning-graph-guide]] page for more information.
 

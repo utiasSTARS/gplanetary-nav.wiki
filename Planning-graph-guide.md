@@ -1,12 +1,12 @@
 # Planning graph generation
 
-A graph with directed edges can be defined over the site grid, assigning a vertex/node to every free pixel/cell and connecting them with their (free) neighbourhood. The following code snippets are retrieved from the [site graph demo](../blob/main/docs/10-site_graph_demo.ipynb) notebook, which you can refer to for complete examples.
+A graph with directed edges can be defined over the terrain grid, assigning a vertex/node to every free pixel/cell and connecting them with their (free) neighbourhood. The following code snippets are retrieved from the [site graph demo](../blob/main/docs/10-site_graph_demo.ipynb) notebook, which you can refer to for complete examples.
 
 ## Generating a grid graph
 
-Two configuration dictionaries are required:
+Two configuration dictionaries are required (here, we define them in separate yaml files):
 
-- A "world" configuration, indicating the dataset with which the graph is associated and a few graph parameters. `velocity_model` describes what traverse velocity model to use to calculate traverse times along each edge. It is an optional collection - omitting it will not calculate edge traverse times during graph generaiton. `power_model` describes the mobility power model used to calculate the mobility energy expenditure along every edge. It is also an optional parameter and it requires velocity_model to be defined. Refer to the [edge weights calculation](#edge-weight-calculation) section below for more information.
+1. A "world" configuration, indicating the dataset with which the graph is associated and a few graph parameters. `velocity_model` describes what traverse velocity model to use to calculate traverse times along each edge. It is an optional collection - omitting it will not calculate edge traverse times during graph generaiton. `power_model` describes the mobility power model used to calculate the mobility energy expenditure along every edge. It is also an optional parameter and it requires velocity_model to be defined. Refer to the [edge weights calculation](#edge-weight-calculation) section below for more information.
 
 ```yaml
 # world.yaml
@@ -25,7 +25,7 @@ graph:
 ```
 
 
-- A "rover" configuration, describing the rover mobility model employed (effective velocity and drive power consumption):
+2. A "rover" configuration, describing the rover mobility model employed (effective velocity and drive power consumption):
 
 ```yaml
 # rover.yaml
@@ -80,7 +80,7 @@ for _, _, features_dict in G.edges(data=True):
 # Graph edge attributes: ['length', 'pitch_orig', 'roll_orig', 'pitch_dest', 'roll_dest', 'time_orig', 'time_dest', 'time_total', 'energy_orig', 'energy_dest', 'energy_total']
 ```
 
-- **lenght**: physical length of the edge in metres. This quantity is calculated using the three-dimensional Euclidean distance between the center of neighbouring grid cells according to the elevation map. As a first order approximation, we assume that half of this drive length takes place in the originating grid cell and the other half takes place in the destination grid cell.
+- **lenght**: physical length of the edge in metres. This quantity is calculated using the Euclidean distance in three dimensions between the center of neighbouring grid cells according to the elevation map. As a first order approximation, we assume that half of this drive length takes place in the originating grid cell and the other half takes place in the destination grid cell.
 
 - **pitch_{orig/dest}**: the pitch of the rover in radians along the first/second half of the drive (i.e., in the "originating"/"destination" grid cell).
 
@@ -116,11 +116,11 @@ path_duration = path_cost(G, path, 'time_total')
 
 The example above finds the physically shortest path between two grid cells and then computes the path length in addition to the time required to traverse it.
 
-![](media/shortest_path.png)
+[[https://github.com/utiasstars/gplanetary-nav/blob/main/media/shortest_path.png|alt=shortestpath]]
 
 The [site graph demo](../blob/main/docs/10-site_graph_demo.ipynb) notebook also provides an example that uses the M2020 Terrain Traversability analysis Tools (MTTT) velocity model and computes the fastest path between the same start/goal cells:
 
-![](media/shortest_path_mttt.png)
+[[https://github.com/utiasstars/gplanetary-nav/blob/main/media/shortest_path_mttt.png|alt=shortestpathmttt]]
 
 ## Edge weight calculation
 
@@ -128,11 +128,11 @@ Different velocity and power models can be implemented to calculate traverse tim
 
 The velocity model defined in the world configuration takes two parameters: `name` and `params`:
 
-- **name**: name of the class that implements the traverse time calculation. This class must inherit the `BaseCost` class (gplanetary_nav/cost/base_cost.py)
+- **name**: name of the class that implements the traverse time calculation. This class must inherit the [`BaseCost` class](../blob/main/gplanetary_nav/cost/base_cost.py)
 
 - **params**: a collection of parameters specific to this cost class.
 
-As an example, you can refer to the `ConstantVelocity` class defined in (gplanetary_nav/cost/time/constant.py). This class does not have any custom parameter - it is initialized using `BaseCost.__init__()`. The `MTTTVelocity` class (gplanetary_nav/cost/time/mttt.py), on the other hand, takes in 1 specific parameter (`optimistic`) in addition to the generic arguments required by `BaseCost`.
+As an example, you can refer to the [`ConstantVelocity` class](../blob/main/gplanetary_nav/cost/time/constant.py). This class does not have any custom parameter - it is initialized using `BaseCost.__init__()`. The [`MTTTVelocity` class](../blob/main/gplanetary_nav/cost/time/mttt.py), on the other hand, takes in 1 specific parameter (`optimistic`) in addition to the generic arguments required by `BaseCost`.
 
 A world configuration using this model would look like this:
 
@@ -150,10 +150,10 @@ graph:
 
 ### Implementing your own velocity model
 
-Velocity models can be added to `gplanetary_nav` by following the format of the existing models. The new model should be defined as a class inheriting `BaseCost` and implemented in itw own module under (gplanetary_nav/cost/time). The class has to be imported in the subpackage's init file (gplanetary_nav/cost/time/\_\_init\_\_.py). The class name is the one that must be specified in the `name` field in the world configuration file. 
+Velocity models can be added to `gplanetary_nav` by following the format of the existing models. The new model should be defined as a class inheriting `BaseCost` and implemented in itw own module under (gplanetary_nav/cost/time). The class has to be imported in the subpackage's [init file](../blob/main/gplanetary_nav/cost/time/\_\_init\_\_.py). The class name is the one that must be specified in the `name` field in the world configuration file. 
 
 The new class needs its own init function if it requires custom parameters (i.e., parameters listed under `params` in the world configuration file) and an `eval()` method. This method must return the traverse time (in seconds) associated with the arguments provided to it. These arguments are documented in the `BaseCost.eval` docstring.
 
 ### Implementing your own power model
 
-The same reasoning as with the velocity model applies, but in the energy subpackage (gplanetary_nav/cost/energy). The `eval()` method of the new power model class must return the energy consumption (in Watt-hours) associated with the arguments provided to it.
+The same reasoning as with the velocity model applies, but in the [energy subpackage](../blob/main/gplanetary_nav/cost/energy). The `eval()` method of the new power model class must return the energy consumption (in Watt-hours) associated with the arguments provided to it.
